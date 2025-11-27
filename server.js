@@ -9,6 +9,11 @@ app.use(cors());
 app.use(express.json());
 dotenv.config();
 // === Database Connection ===
+// server.js
+// const express = require("express");
+// const cors = require("cors");
+// const mysql = require("mysql2/promise");
+// const dotenv = require("dotenv");
 
 
 const db = mysql.createPool({
@@ -34,10 +39,8 @@ const db = mysql.createPool({
 app.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
-
-
- try {
-    const [rows]: any = await db.query(
+  try {
+    const [rows] = await db.query(
       "SELECT * FROM users WHERE username = ? AND password = ?",
       [username, password]
     );
@@ -55,10 +58,6 @@ app.post("/login", async (req, res) => {
     console.error("Error during login:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
-
-
-
-
 });
 
 
@@ -78,7 +77,7 @@ app.get("/departments", async (req, res) => {
 app.get("/departments/:id", async (req, res) => {
   const { id } = req.params;
   try {
-    const [rows]: any = await db.query(
+   const [rows] = await db.query(
       "SELECT * FROM department WHERE id = ?",
       [id]
     );
@@ -118,7 +117,7 @@ app.put("/departments/:id", async (req, res) => {
   const { abbreviation, name, description, status } = req.body;
 
   try {
-    const [result]: any = await db.query(
+    const [result]= await db.query(
       "UPDATE department SET abbreviation = ?, name = ?, description = ?, status = ? WHERE id = ?",
       [abbreviation, name, description, status, id]
     );
@@ -139,7 +138,7 @@ app.delete("/departments/:id", async (req, res) => {
   const { id } = req.params;
 
   try {
-    const [result]: any = await db.query("DELETE FROM department WHERE id = ?", [
+    const [result]= await db.query("DELETE FROM department WHERE id = ?", [
       id,
     ]);
 

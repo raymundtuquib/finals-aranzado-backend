@@ -1,0 +1,27 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+
+   
+    
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raymundtuquib/finals-aranzado-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  
+  "bugs": {
+    "url": "https://github.com/raymundtuquib/finals-aranzado-backend/issues"
+  },
+  "homepage": "https://github.com/raymundtuquib/finals-aranzado-backend#readme"
+}
